@@ -1,18 +1,30 @@
 ﻿class Bank
-String BankName
-HashSet<User> Users
+- String BankName
+- HashSet<User> Users
+
 class User
-String Username
-String/int PIN
+- String Username
+- String/int PIN 
+- CheckingAccount checking
+- SavingsAccount savings
 
-    CheckingAccount
-    SavingsAccount
 abstract class BankAccount
-decimal balance
-decimal overdraftLimit
-decimal overdraftFee
-decimal minimumBalance
+- decimal balance
 
-    // Bank account will never go below overdraftLimit, if it goes below minimumBalance, overdraft fee occurs.
-    
-    
+- abstract decimal overdraftFee
+
+* void deposit()
+* void transfer()
+
+* abstract void withdraw()
+
+  *Bank account will never go below overdraftLimit, if it goes below minimumBalance, overdraft fee occurs.*
+
+class CheckingAccount extends BankAccount
+
+* void withdraw()
+
+class SavingsAccount extends BankAccount
+
+* void withdraw()
+

@@ -8,19 +8,19 @@
     "net11.0": []
   },
   "packageFolders": {
-    "C:\\Users\\524234\\.nuget\\packages\\": {}
+    "/Users/coopatron/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\524234\\RiderProjects\\BankingSystem\\BankingSystem\\BankingSystem.csproj",
+      "projectUniqueName": "/Users/coopatron/Desktop/Products/Code/C#/BankingSystem/BankingSystem/BankingSystem.csproj",
       "projectName": "BankingSystem",
-      "projectPath": "C:\\Users\\524234\\RiderProjects\\BankingSystem\\BankingSystem\\BankingSystem.csproj",
-      "packagesPath": "C:\\Users\\524234\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\524234\\RiderProjects\\BankingSystem\\BankingSystem\\obj\\",
+      "projectPath": "/Users/coopatron/Desktop/Products/Code/C#/BankingSystem/BankingSystem/BankingSystem.csproj",
+      "packagesPath": "/Users/coopatron/.nuget/packages/",
+      "outputPath": "/Users/coopatron/Desktop/Products/Code/C#/BankingSystem/BankingSystem/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\524234\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "/Users/coopatron/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net11.0"
@@ -67,7 +67,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Users\\524234\\.dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "/Users/coopatron/.dotnet/sdk/11.0.100/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.Extensions.Caching.Abstractions": "(,11.0.32767]",
