@@ -13,14 +13,47 @@ namespace BankingSystem
     {
         private string name;
         private HashSet<User> Users;
+
+        public Bank(string name)
+        {
+            this.name = name;
+            Users = new HashSet<User>();
+        }
     }
 
     class User
     {
         private string name;
         private string pin;
-        private CheckingAccount checking;
-        private SavingsAccount savings;
+        private CheckingAccount checking = null;
+        private SavingsAccount savings = null;
+
+        public User(string name, string pin)
+        {
+            this.name = name;
+            this.pin = pin;
+        }
+
+        public void addChecking()
+        {
+            checking = new CheckingAccount();
+        }
+
+        public void addSavings()
+        {
+            savings = new SavingsAccount();
+        }
+
+        public CheckingAccount getChecking()
+        {
+            
+            return checking;
+        }
+
+        public SavingsAccount getSavings()
+        {
+            return savings;
+        }
     }
 
     abstract class BankAccount
@@ -50,7 +83,7 @@ namespace BankingSystem
 
     class CheckingAccount : BankAccount
     {
-        private decimal overdraftFee => 0m;
+        private decimal overdraftFee = 0m;
 
         public override string ToString()
         {
