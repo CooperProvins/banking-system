@@ -19,6 +19,11 @@ namespace BankingSystem
             this.name = name;
             Users = new HashSet<User>();
         }
+
+        public addUser(User user)
+        {
+            Users.Add(user);
+        }
     }
 
     class User
@@ -54,6 +59,11 @@ namespace BankingSystem
         {
             return savings;
         }
+
+        public override string ToString()
+        {
+            return $"{name}: {pin} | Checking: {(checking is null ? "\u274c" : "\u2705")}, Saving: {(savings is null ? "\u274c" : "\u2705")}";
+        }
     }
 
     abstract class BankAccount
@@ -64,11 +74,13 @@ namespace BankingSystem
 
         public void deposit(decimal amount)
         {
+            if (amount <= 0) throw new bankingError("You cannot non-positive negative.");
             balance += amount;
         }
 
         public void transfer(BankAccount other, decimal amount)
         {
+            if (amount <= 0) throw new bankingError("You cannot non-positive negative.");
             try
             {
                 this.withdraw(amount);
@@ -92,6 +104,7 @@ namespace BankingSystem
 
         protected override void withdraw(decimal amount)
         {
+            if (amount <= 0) throw new bankingError("You cannot non-positive negative.");
             balance -= amount;
             if (balance < 0)
             {
@@ -104,6 +117,7 @@ namespace BankingSystem
     {
         protected override void withdraw(decimal amount)
         {
+            if (amount <= 0) throw new bankingError("You cannot non-positive negative.");
             if (balance < amount)
             {
                 throw new bankingError("Your savings account cannot withdraw an amount more than the balance.");
@@ -118,8 +132,6 @@ namespace BankingSystem
 
     class bankingError : Exception
     {
-        public bankingError(string message):base(message)
-        {
-        }
+        public bankingError(string message):base(message) { }
     }
 }
